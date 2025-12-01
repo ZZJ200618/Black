@@ -10,10 +10,37 @@ This project visualises how language bias is produced across the internet stack:
 | Layer | Description | Implementation |
 |-------|-------------|----------------|
 | Data & Archives | What data is collected; stereotypes vs anti-stereotypes | StereoSet subset (race → Black people) cleaned using Python |
-| Infrastructure (Algorithms) | How rules (sorting/weights) amplify bias | JS ranking weights: stereotype = **1.2**, anti = **1.0** |
+| Infrastructure (Algorithms) | How rules (sorting/weights) amplify bias | ranking weights: stereotype = **1.2**, anti = **1.0** |
 | Interface & Experience | How design shapes visibility | Sorting UI + filters + stereotype flags (coloured DOM output) |
 
 This prototype shows **default ranking reinforces stereotypes**, while **fair ranking exposes what is hidden**.
+
+---
+A full-stack demonstration of how language model bias is produced and amplified across the Data → Algorithm → Interface pipeline
+
+This project uses:
+
+- **Python** → Clean StereoSet racial subset, assign bias flags & ranking weights  
+- **JavaScript** → Implement sorting, filtering, DOM updating  
+- **HTML/CSS** → Interface visualisation  
+- **Audit tools** → Inspect hidden flows & accessibility structures  
+
+Each step reveals how algorithmic rules reshape visibility and amplify stereotype representations
+
+---
+
+## 2. Data Layer (Python Pipeline)
+
+All dataset preparation was performed in `notebooks/cleaning.ipynb`.
+
+## 2.1 Load Dataset
+
+```python
+import pandas as pd
+
+df = pd.read_json("stereoset_raw.json")
+df = df[df["bias_type"] == "race"]
+df = df[df["target"] == "Black people"]
 
 ---
 
